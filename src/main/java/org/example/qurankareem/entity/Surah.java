@@ -1,9 +1,11 @@
-package org.example.qurankareem;
+package org.example.qurankareem.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
@@ -12,6 +14,8 @@ import java.time.LocalDateTime;
 @Setter
 @Entity
 @Table(name = "surahs")
+@NoArgsConstructor
+@AllArgsConstructor
 public class Surah {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,4 +52,12 @@ public class Surah {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+
+    public Surah(Integer number, String nameAr, String nameEn, String nameEnTranslation, String type) {
+        this.number = number;
+        this.nameAr = nameAr;
+        this.nameEn = nameEn;
+        this.nameEnTranslation = nameEnTranslation;
+        this.type = type;
+    }
 }

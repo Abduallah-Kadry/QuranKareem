@@ -1,4 +1,4 @@
-package org.example.qurankareem;
+package org.example.qurankareem.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
